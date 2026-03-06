@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">DEV<b>EXPORT</b></div>
+  <div id="purl">aguardando...</div>
+  <div class="acts">
+    <button class="btn bg" id="btn-assets">⚡ Assets</button>
+    <button class="btn bd" id="btn-clear">✕ Limpar</button>
+    <button class="btn bp" id="btn-export">↓ Exportar</button>
+  </div>
+</div>
+
+<div class="pills">
+  <div class="pill pa on" id="pill-all">  <span class="dot"></span><span id="n-all">0</span>&nbsp;total</div>
+  <div class="pill ph"   id="pill-html"> <span class="dot"></span><span id="n-html">0</span>&nbsp;HTML</div>
+  <div class="pill pc"   id="pill-css">  <span class="dot"></span><span id="n-css">0</span>&nbsp;CSS</div>
+  <div class="pill pj"   id="pill-js">   <span class="dot"></span><span id="n-js">0</span>&nbsp;JS</div>
+  <div class="pill pi"   id="pill-api">  <span class="dot"></span><span id="n-api">0</span>&nbsp;API/XHR</div>
+  <div class="pill pm"   id="pill-img">  <span class="dot"></span><span id="n-img">0</span>&nbsp;Imagens</div>
+  <div class="pill pf"   id="pill-font"> <span class="dot"></span><span id="n-font">0</span>&nbsp;Fontes</div>
+  <div class="pill po"   id="pill-other"><span class="dot"></span><span id="n-other">0</span>&nbsp;Outros</div>
+</div>
+
+<div class="sbar">
+  <input class="sinp" id="sq" type="text" placeholder="🔍  URL, método, status, tipo...">
+  <label class="chklabel">
+    <input type="checkbox" id="chk-all"> Todos
+  </label>
+  <span class="rdot"></span>
+  <span class="livebadge">ao vivo</span>
+</div>
+
+<div class="twrap">
+  <table>
+    <thead><tr>
+      <th style="width:26px;text-align:center"><input type="checkbox" id="chk-head"></th>
+      <th data-sort="category">TIPO</th>
+      <th data-sort="method">MÉT.</th>
+      <th data-sort="statusCode">STATUS</th>
+      <th data-sort="url">URL</th>
+      <th data-sort="time">MS</th>
+      <th data-sort="bodySize">TAM.</th>
+    </tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+</div>
+
+<div class="epanel" id="ep">
+  <h3>EXPORTAR SELECIONADOS</h3>
+  <div class="eo" data-mode="organized"><span class="ei"></span><div class="el">Pastas por tipo<span class="es">html/ css/ js/ api/ images/ fonts/</span></div></div>
+  <div class="eo" data-mode="json">     <span class="ei"></span><div class="el">JSON completo<span class="es">URL, headers, status, body quando disponível</span></div></div>
+  <div class="eo" data-mode="har">      <span class="ei"></span><div class="el">Formato HAR<span class="es">Importável no Postman, Wireshark, etc</span></div></div>
+  <div class="eo" data-mode="markdown"> <span class="ei"></span><div class="el">Relatório Markdown<span class="es">Documentação legível das requisições</span></div></div>
+  <div class="eo" data-mode="curl">     <span class="ei"></span><div class="el">Comandos cURL<span class="es">Reproduza as requisições no terminal</span></div></div>
+  <button class="btn bg ep-close" id="ep-close">Fechar</button>
+</div>
+
+<div class="bot">
+  <span class="si" id="si">0 selecionados</span>
+  <div class="pw" id="pw"><div class="pb" id="pb"></div></div>
+  <div class="fr">
+    <span class="fl">pasta:</span>
+    <span class="fv" id="fv">devexport</span>
+    <button class="btn bg" id="btn-folder">✏️</button>
+  </div>
+</div>
+
+<script src="panel.js"></script>
+</body>
+</html>
